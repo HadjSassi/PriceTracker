@@ -1,8 +1,24 @@
 # Price Tracker By Hadj Sassi
 
-Outil Python de suivi de prix pour produits et services, avec interface Streamlit, persistance SQLite, historique des relevés, et enregistrement d’un parcours navigateur pour retrouver automatiquement le prix.
+Application Python de web scraping orientée suivi de prix pour produits et services.
 
-## Structure
+Le projet fournit :
+
+- une interface **Streamlit** multi-pages ;
+- une base **SQLite** pour stocker les produits, les recettes de tracking et l’historique ;
+- un moteur **Playwright** pour enregistrer un parcours utilisateur puis le rejouer ;
+- un socle **Docker + Caddy** pour une exécution conteneurisée simple.
+
+## Fonctionnalités
+
+- création de fiches produit ou service ;
+- enregistrement d’une recette de navigation pour atteindre un prix ;
+- sélection du prix dans la page cible via un raccourci clavier ;
+- rejeu de la recette pour relire automatiquement le prix ;
+- conservation de l’historique des snapshots ;
+- dashboard avec état de tracking et histogrammes.
+
+## Structure du projet
 
 ```text
 .
@@ -12,22 +28,85 @@ Outil Python de suivi de prix pour produits et services, avec interface Streamli
 │   ├── docker-compose.yml
 │   └── requirements.txt
 ├── core/
-│   ├── src/
+│   ├── pyproject.toml
+│   ├── src/price_tracker/
+│   │   ├── application/
+│   │   ├── domain/
+│   │   ├── infrastructure/
+│   │   ├── presentation/
+│   │   ├── app.py
+│   │   └── bootstrap.py
 │   └── tests/
+├── .dockerignore
 ├── .gitignore
 ├── Makefile
 └── README.md
 ```
 
-## Vision d’architecture
+## Architecture
 
-- `core/` : code applicatif Python organisé de façon modulaire
-- `docker-base/` : conteneurisation et dépendances d’exécution
-- `Makefile` : commandes de développement usuelles
-- stockage local initial en SQLite avec historique des prix
-- moteur d’enregistrement/rejeu basé sur Playwright
+Le code dans `core/src/price_tracker/` suit une séparation en couches :
 
-## Commandes prévues
+- `domain/` : entités métier ;
+- `application/` : contrats, DTOs, services métier ;
+- `infrastructure/` : persistance SQLAlchemy et moteur navigateur Playwright ;
+- `presentation/` : pages Streamlit et helpers UI ;
+- `bootstrap.py` : composition des dépendances.
+
+Les fichiers restent volontairement petits et spécialisés pour garder une base modulaire et lisible.
+
+## Pages Streamlit
+
+### Home
+
+- synthèse globale ;
+- état des recettes configurées ;
+- dernier prix connu par produit ;
+- histogramme d’évolution.
+
+### Add Product
+
+- formulaire de création produit/service ;
+- lancement de l’enregistreur Playwright ;
+- sauvegarde des étapes utilisateur et du sélecteur de prix.
+
+### Detail
+
+- fiche produit ;
+- recette enregistrée ;
+- lancement manuel d’un nouveau snapshot ;
+- historique détaillé des prix.
+
+## Comment fonctionne l’enregistrement
+
+Quand l’utilisateur lance l’enregistrement :
+
+1. un navigateur Playwright s’ouvre ;
+2. l’utilisateur navigue manuellement jusqu’au produit/service ;
+3. les clics, saisies et navigations principales sont mémorisés ;
+4. lorsque le curseur survole le prix, l’utilisateur appuie sur `Alt` + `Shift` + `P` ;
+5. le sélecteur CSS du prix est sauvegardé ;
+6. à la fermeture du navigateur, la recette est persistée en base.
+
+Ensuite, l’application peut rejouer cette recette pour extraire le prix et enregistrer un nouveau snapshot.
+
+## Base de données
+
+Le projet utilise SQLite par défaut.
+
+Les informations persistées incluent :
+
+- les produits et services ;
+- les recettes de tracking ;
+- les étapes enregistrées ;
+- les snapshots de prix historiques.
+
+## Prérequis locaux
+
+- Python 3.12+
+- Docker + Docker Compose
+
+## Commandes Makefile
 
 ```bash
 make install
@@ -39,12 +118,60 @@ make ps
 make lint
 ```
 
-## Feuille de route
+Commande supplémentaire utile :
 
-1. Squelette du projet
-2. Architecture applicative modulaire
-3. Persistance et historique des prix
-4. Enregistrement et rejeu de parcours navigateur
-5. Interface Streamlit multi-pages
-6. Docker, proxy Caddy et documentation finale
+```bash
+make test
+```
+
+## Installation locale
+
+```bash
+make install
+```
+
+Cette commande :
+
+- crée `core/data` et `core/runtime` ;
+- installe les dépendances Python ;
+- installe Chromium pour Playwright.
+
+## Lancer en local sans Docker
+
+```bash
+PYTHONPATH=core/src streamlit run core/src/price_tracker/app.py
+```
+
+## Lancer avec Docker
+
+```bash
+make run
+make ps
+```
+
+L’application est ensuite disponible via Caddy sur :
+
+- `http://localhost:8080`
+
+## Vérifications qualité
+
+```bash
+make lint
+make test
+```
+
+## Notes importantes
+
+- la première version du recorder cible les actions `navigate`, `click` et `fill` ;
+- l’extraction de prix repose sur le texte retourné par le sélecteur enregistré ;
+- le parseur gère les formats courants comme `99,99 €` ou `$1,299.50`.
+
+## Pistes d’évolution
+
+- planification automatique des relevés ;
+- notifications en cas de baisse de prix ;
+- support multi-utilisateur ;
+- export CSV/JSON de l’historique ;
+- stratégies plus robustes de génération de sélecteurs.
+
 

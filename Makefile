@@ -4,6 +4,7 @@ APP_SERVICE := app
 .PHONY: install run stop down cli ps lint test
 
 install:
+	mkdir -p core/data core/runtime
 	python -m pip install --upgrade pip
 	python -m pip install -r docker-base/requirements.txt
 	python -m playwright install chromium
@@ -28,4 +29,5 @@ lint:
 
 test:
 	PYTHONPATH=core/src python -m pytest core/tests
+
 

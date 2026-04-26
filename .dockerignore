@@ -1,0 +1,12 @@
+.git
+.gitignore
+.idea
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+core/data
+core/runtime
+playwright-report
+trace.zip
+
