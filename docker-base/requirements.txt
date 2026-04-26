@@ -1,0 +1,7 @@
+streamlit==1.45.1
+sqlalchemy==2.0.40
+playwright==1.52.0
+pandas==2.2.3
+pytest==8.3.5
+ruff==0.11.8
+

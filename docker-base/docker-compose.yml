@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker-base/Dockerfile
+    container_name: price-tracker-app
+    working_dir: /app
+    volumes:
+      - ../core:/app/core
+      - price_tracker_data:/app/core/data
+      - price_tracker_runtime:/app/core/runtime
+    environment:
+      PRICE_TRACKER_DB_URL: sqlite:////app/core/data/price_tracker.db
+      PRICE_TRACKER_RUNTIME_DIR: /app/core/runtime
+      PYTHONPATH: /app/core/src
+    expose:
+      - "8501"
+
+  caddy:
+    image: caddy:2.9-alpine
+    container_name: price-tracker-caddy
+    depends_on:
+      - app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+volumes:
+  price_tracker_data:
+  price_tracker_runtime:
+

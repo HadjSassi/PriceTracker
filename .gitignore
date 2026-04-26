@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Streamlit / runtime
+.streamlit/
+core/runtime/
+core/data/
+
+# Playwright artifacts
+playwright-report/
+trace.zip
+
+# Local database and uploads
+*.db
+*.sqlite3
+uploads/
+
+# Environment
+.env
+.env.*
+!.env.example
+
