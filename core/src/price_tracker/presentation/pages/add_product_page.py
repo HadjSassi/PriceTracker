@@ -66,23 +66,7 @@ def render_add_product_page(container: Container) -> None:
                         selected_product.id
                     )
                 except Exception as exc:  # pragma: no cover - UI feedback
-                    error_msg = str(exc)
-                    is_headless_error = (
-                        "headless" in error_msg.lower()
-                        or "x server" in error_msg.lower()
-                    )
-                    if is_headless_error:
-                        st.error(
-                            "⚠️ Browser not available in this environment."
-                        )
-                        st.info(
-                            "**Solutions :**\n\n"
-                            "1. **Manual** → Go to **Record Manual** page\n"
-                            "2. **CLI** → Use CLI on your local machine\n"
-                            "3. **Docker** → Run with Xvfb support"
-                        )
-                    else:
-                        st.error(f"Erreur: {error_msg}")
+                    st.error(str(exc))
                 else:
                     st.success(
                         f"Recette sauvegardée avec {len(recipe.steps)} étape(s)."

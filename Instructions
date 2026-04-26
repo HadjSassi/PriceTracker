@@ -1,0 +1,34 @@
+You'll create a projet named : Price Tracker By Hadj Sassi
+This should be web scrapping tool that will track prices of a products, or a services.
+
+you should work with python
+
+you should commit after each step
+
+the project should have this structure
+
+docker-base folder that contains the Dockerfile, the docker-compose.yml file, and the requirements.txt file, the Caddyfile
+
+core folder that contains the whole application code it should be impertively following the best practices, the design patterns
+and the clean code principles, each code file should'n surpass a A4 page.
+
+you should have modular perspective and working code.
+
+in the parent folder where there is the two folders docker-base and core, you should have a README.md file and a .gitignore file
+and a Makefile that will contains these commands at least
+-install
+-run
+-stop
+-down
+-cli
+-ps
+-lint
+
+the application should be a streamlit app that will have these pages at least
+
+-Home page that will show a dashboard for each product or service that is under tracking, the dashboard can be a simple histogram that will show the evolution
+-Add product page that will show a form that will allow the user to add the title a picture if needed, a description if needed and add the link of the product or the service that he wants to track, in the form maybe the user can add where is the price can be located
+to do so, i prefer to save the steps that the user should do to see the price, for example if he want to add a product or a service, he will click on add button, which will open the browser, and at that time the user will search for the product himself, and each step he'll do will be memorized, and finally the last step is to select the price in that page by selecting with the mouse, so the system should remember that information
+
+
+the application should have a database to store the products and their historical values !

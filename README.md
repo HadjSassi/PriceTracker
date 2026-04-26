@@ -67,14 +67,9 @@ Les fichiers restent volontairement petits et spécialisés pour garder une base
 ### Add Product
 
 - création via formulaire ;
-- enregistrement du navigateur (mode local) ;
-- fallback sur enregistrement manuel pour Docker.
-
-### Record Manual
-
-- enregistrement manuel des étapes via formulaire ;
-- instructions CLI pour enregistrement local interactif ;
-- compatible avec environnement Docker sans X11.
+- enregistrement du navigateur Playwright en mode graphique ;
+- utilise xvfb en Docker pour affichage virtuel ;
+- Alt + Shift + P pour marquer le prix.
 
 ### Detail
 
@@ -97,40 +92,16 @@ Les fichiers restent volontairement petits et spécialisés pour garder une base
 
 ## Comment fonctionne l'enregistrement
 
-### Mode graphique (local)
+Quand l'utilisateur lance l'enregistrement :
 
-Quand l'utilisateur lance l'enregistrement sur une machine avec affichage X11 :
-
-1. un navigateur Playwright s'ouvre ;
+1. un navigateur Playwright s'ouvre (xvfb crée un affichage virtuel en Docker);
 2. l'utilisateur navigue manuellement jusqu'au produit/service ;
 3. les clics, saisies et navigations principales sont mémorisés ;
 4. lorsque le curseur survole le prix, l'utilisateur appuie sur `Alt` + `Shift` + `P` ;
 5. le sélecteur CSS du prix est sauvegardé ;
 6. à la fermeture du navigateur, la recette est persistée en base.
 
-### Mode manuel (Docker/headless)
-
-Dans un environnement sans affichage (Docker, serveur, CI/CD) :
-
-1. Accédez à la page **Record Manual** ;
-2. Saisissez manuellement les étapes :
-   - `navigate https://example.com/product`
-   - `click .expand-details`
-   - `fill .quantity 1`
-3. Indiquez le sélecteur CSS du prix : `.price`, `#product-price`, etc.
-4. Sauvegardez la recette ;
-
-### CLI local (recommandé pour precision)
-
-Sur votre machine locale, utilisez :
-
-```bash
-PYTHONPATH=core/src python -m price_tracker.cli record \
-  --product-id <PRODUCT_ID> \
-  --start-url <URL>
-```
-
-Le navigateur s'ouvrira en mode graphique pour enregistrement interactif.
+Ensuite, l'application peut rejouer cette recette pour extraire le prix et enregistrer un nouveau snapshot.
 
 ## Base de données
 
