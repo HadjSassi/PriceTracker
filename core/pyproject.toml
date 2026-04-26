@@ -1,0 +1,18 @@
+[project]
+name = "price-tracker-by-hadj-sassi"
+version = "0.1.0"
+description = "Streamlit price tracker with replayable browser steps"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
