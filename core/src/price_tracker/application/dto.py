@@ -13,10 +13,19 @@ class ProductDraft:
 
 
 @dataclass(frozen=True)
+class SnapshotDraft:
+    product_id: str
+    amount: Decimal
+    currency: str
+    raw_value: str
+
+
+@dataclass(frozen=True)
 class DashboardItem:
     product_id: str
     title: str
     latest_price: Decimal | None
     currency: str | None
     points: list[float]
+
 
