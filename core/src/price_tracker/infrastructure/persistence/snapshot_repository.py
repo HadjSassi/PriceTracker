@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -22,7 +22,7 @@ class SnapshotRepository:
             amount=draft.amount,
             currency=draft.currency,
             raw_value=draft.raw_value,
-            recorded_at=datetime.now(UTC),
+            recorded_at=datetime.now(timezone.utc),
         )
         with self._session_factory() as session:
             session.add(snapshot)

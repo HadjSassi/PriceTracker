@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from sqlalchemy.orm import sessionmaker
 
@@ -24,7 +24,7 @@ class TrackingRepository:
                     product_id=recipe.product_id,
                     start_url=recipe.start_url,
                     price_selector=recipe.price_selector,
-                    created_at=datetime.now(UTC),
+                    created_at=datetime.now(timezone.utc),
                 )
                 session.add(model)
             else:

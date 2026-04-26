@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 
 from price_tracker.application.dto import (
@@ -57,7 +57,7 @@ class FakeSnapshotGateway:
             amount=draft.amount,
             currency=draft.currency,
             raw_value=draft.raw_value,
-            recorded_at=datetime.now(UTC),
+            recorded_at=datetime.now(timezone.utc),
         )
         self.snapshots.append(snapshot)
         return snapshot
@@ -87,7 +87,7 @@ def build_product() -> Product:
         url="https://example.com/product",
         description=None,
         image_url=None,
-        created_at=datetime.now(UTC),
+        created_at=datetime.now(timezone.utc),
     )
 
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from price_tracker.application.dto import ProductDraft
@@ -20,7 +20,7 @@ class MemoryStore:
             url=draft.url,
             description=draft.description,
             image_url=draft.image_url,
-            created_at=datetime.now(UTC),
+            created_at=datetime.now(timezone.utc),
         )
         self._products[product.id] = product
         self._snapshots.setdefault(product.id, [])
