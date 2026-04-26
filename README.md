@@ -74,10 +74,22 @@ Les fichiers restent volontairement petits et spécialisés pour garder une base
 
 - fiche produit ;
 - recette enregistrée ;
-- lancement manuel d’un nouveau snapshot ;
+- lancement manuel d'un nouveau snapshot ;
 - historique détaillé des prix.
 
-## Comment fonctionne l’enregistrement
+### Edit
+
+- modification des fiches existantes ;
+- ajustement de la fréquence de vérification ;
+- update du titre, URL, description et image.
+
+### Schedule
+
+- configuration des horaires de vérification pour chaque produit ;
+- affichage du prochain relevé estimé ;
+- test manuel des vérifications.
+
+## Comment fonctionne l'enregistrement
 
 Quand l’utilisateur lance l’enregistrement :
 
@@ -149,7 +161,7 @@ make run
 make ps
 ```
 
-L’application est ensuite disponible via Caddy sur :
+L'application est ensuite disponible via Caddy sur :
 
 - `http://localhost:8080`
 
