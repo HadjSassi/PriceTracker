@@ -12,6 +12,7 @@ class ProductDraft:
     url: str
     description: str | None = None
     image_url: str | None = None
+    check_frequency_hours: int = 24
 
 
 @dataclass(frozen=True)

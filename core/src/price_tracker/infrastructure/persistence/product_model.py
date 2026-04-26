@@ -17,4 +17,5 @@ class ProductModel(Base):
     description: Mapped[str | None] = mapped_column(Text(), nullable=True)
     image_url: Mapped[str | None] = mapped_column(Text(), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    check_frequency_hours: Mapped[int] = mapped_column(default=24)
 

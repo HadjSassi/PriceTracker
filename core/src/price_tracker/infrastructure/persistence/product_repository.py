@@ -23,6 +23,7 @@ class ProductRepository:
             description=draft.description,
             image_url=draft.image_url,
             created_at=datetime.now(timezone.utc),
+            check_frequency_hours=draft.check_frequency_hours,
         )
         with self._session_factory() as session:
             session.add(product)
@@ -48,6 +49,7 @@ class ProductRepository:
             description=model.description,
             image_url=model.image_url,
             created_at=model.created_at,
+            check_frequency_hours=model.check_frequency_hours,
         )
 
 
