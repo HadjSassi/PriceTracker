@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -16,6 +17,11 @@ class PlaywrightGateway:
         self._runtime_dir.mkdir(parents=True, exist_ok=True)
 
     def record_recipe(self, start_url: str) -> RecordedRecipeDraft:
+        if not os.environ.get("DISPLAY") and not os.environ.get("XVFB_RUN"):
+            raise RuntimeError(
+                "Enregistrement du navigateur impossible en environnement headless. "
+                "Utilisez la page Record Manual pour enregistrer manuellement."
+            )
         steps = [RecordedStep(position=1, action="navigate", url=start_url)]
         price_selector: str | None = None
         state = {"last_url": start_url}
