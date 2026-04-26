@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from price_tracker.application.dto import ProductDraft, SnapshotDraft
+from price_tracker.application.dto import (
+    ProductDraft,
+    RecordedRecipeDraft,
+    SnapshotDraft,
+)
 from price_tracker.domain.entities.price_snapshot import PriceSnapshot
 from price_tracker.domain.entities.product import Product
 from price_tracker.domain.entities.tracking_recipe import TrackingRecipe
@@ -26,5 +30,12 @@ class TrackingGateway(Protocol):
     def save_recipe(self, recipe: TrackingRecipe) -> TrackingRecipe: ...
 
     def get_recipe(self, product_id: str) -> TrackingRecipe | None: ...
+
+
+class BrowserGateway(Protocol):
+    def record_recipe(self, start_url: str) -> RecordedRecipeDraft: ...
+
+    def extract_price(self, recipe: TrackingRecipe) -> str: ...
+
 
 
