@@ -7,14 +7,19 @@ services:
     working_dir: /app
     volumes:
       - ../core:/app/core
-      - price_tracker_data:/app/core/data
+      - ../core/data:/app/core/data
       - price_tracker_runtime:/app/core/runtime
     environment:
       PRICE_TRACKER_DB_URL: sqlite:////app/core/data/price_tracker.db
       PRICE_TRACKER_RUNTIME_DIR: /app/core/runtime
       PYTHONPATH: /app/core/src
+      PRICE_TRACKER_BROWSER_NAV_TIMEOUT_MS: "180000"
+      PRICE_TRACKER_BROWSER_ACTION_TIMEOUT_MS: "60000"
+      PRICE_TRACKER_BROWSER_LOAD_TIMEOUT_MS: "30000"
     expose:
       - "8501"
+    ports:
+      - "6080:6080"
 
   caddy:
     image: caddy:2.9-alpine
@@ -27,6 +32,5 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
 
 volumes:
-  price_tracker_data:
   price_tracker_runtime:
 

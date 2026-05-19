@@ -39,8 +39,16 @@ def build_container() -> Container:
     init_db(session_factory)
     product_repository = ProductRepository(session_factory)
     tracking_repository = TrackingRepository(session_factory)
-    snapshot_repository = SnapshotRepository(session_factory)
-    browser_gateway = PlaywrightGateway(settings.runtime_dir)
+    snapshot_repository = SnapshotRepository(
+        session_factory,
+        history_csv_path=settings.data_dir / "tracking_history.csv",
+    )
+    browser_gateway = PlaywrightGateway(
+        settings.runtime_dir,
+        navigation_timeout_ms=settings.browser_navigation_timeout_ms,
+        action_timeout_ms=settings.browser_action_timeout_ms,
+        load_state_timeout_ms=settings.browser_load_state_timeout_ms,
+    )
     tracking_service = TrackingService(
         product_repository,
         tracking_repository,

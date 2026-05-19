@@ -14,6 +14,9 @@ from price_tracker.presentation.view_helpers import (
 
 def render_detail_page(container: Container) -> None:
     st.title("Product Detail")
+    st.caption(
+        f"Historique CSV local: {container.settings.data_dir / 'tracking_history.csv'}"
+    )
     products = container.catalog_service.list_products()
     if not products:
         st.info("Ajoutez d'abord un produit depuis la page Add Product.")
