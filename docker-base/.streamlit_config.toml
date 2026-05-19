@@ -1,0 +1,10 @@
+[logger]
+level = "error"
+
+[client]
+showErrorDetails = false
+
+[telemetry]
+opt_out = true
+
+
