@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
 
+import pytest
+
 from price_tracker.application.dto import (
     ProductDraft,
     RecordedRecipeDraft,
@@ -30,6 +32,9 @@ class FakeProductGateway:
 
     def get_product(self, product_id: str) -> Product | None:
         return self._product if product_id == self._product.id else None
+
+    def delete_product(self, product_id: str) -> bool:
+        return product_id == self._product.id
 
 
 class FakeTrackingGateway:
@@ -145,5 +150,66 @@ def test_monitoring_service_creates_snapshot() -> None:
 
     assert snapshot.amount == Decimal("99.99")
     assert snapshot_gateway.list_for_product(product.id)[0] == snapshot
+
+
+def test_tracking_service_normalizes_url_without_scheme() -> None:
+    product = Product(
+        id="product-2",
+        title="No scheme",
+        url="www.example.com/product",
+        description=None,
+        image_url=None,
+        created_at=datetime.now(timezone.utc),
+    )
+    browser = FakeBrowserGateway(
+        recorded=RecordedRecipeDraft(
+            start_url="https://www.example.com/product",
+            price_selector=".price",
+            steps=[
+                RecordedStep(
+                    position=1,
+                    action="navigate",
+                    url="https://www.example.com/product",
+                )
+            ],
+        ),
+        raw_price="99,99 €",
+    )
+    service = TrackingService(
+        FakeProductGateway(product),
+        FakeTrackingGateway(),
+        browser,
+    )
+
+    recipe = service.record_recipe(product.id)
+
+    assert recipe.start_url == "https://www.example.com/product"
+
+
+def test_tracking_service_rejects_empty_url() -> None:
+    product = Product(
+        id="product-3",
+        title="Empty URL",
+        url="   ",
+        description=None,
+        image_url=None,
+        created_at=datetime.now(timezone.utc),
+    )
+    browser = FakeBrowserGateway(
+        recorded=RecordedRecipeDraft(
+            start_url="https://example.com",
+            price_selector=".price",
+            steps=[],
+        ),
+        raw_price="99,99 €",
+    )
+    service = TrackingService(
+        FakeProductGateway(product),
+        FakeTrackingGateway(),
+        browser,
+    )
+
+    with pytest.raises(ValueError, match="URL du produit invalide"):
+        service.record_recipe(product.id)
 
 

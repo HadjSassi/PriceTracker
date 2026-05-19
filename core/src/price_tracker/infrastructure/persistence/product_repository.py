@@ -3,12 +3,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import sessionmaker
 
 from price_tracker.application.dto import ProductDraft
 from price_tracker.domain.entities.product import Product
 from price_tracker.infrastructure.persistence.product_model import ProductModel
+from price_tracker.infrastructure.persistence.recipe_model import TrackingRecipeModel
+from price_tracker.infrastructure.persistence.snapshot_model import PriceSnapshotModel
 
 
 class ProductRepository:
@@ -39,6 +41,23 @@ class ProductRepository:
         with self._session_factory() as session:
             model = session.get(ProductModel, product_id)
         return None if model is None else self._to_entity(model)
+
+    def delete_product(self, product_id: str) -> bool:
+        with self._session_factory() as session:
+            model = session.get(ProductModel, product_id)
+            if model is None:
+                return False
+            session.execute(
+                delete(PriceSnapshotModel).where(
+                    PriceSnapshotModel.product_id == product_id
+                )
+            )
+            recipe = session.get(TrackingRecipeModel, product_id)
+            if recipe is not None:
+                session.delete(recipe)
+            session.delete(model)
+            session.commit()
+        return True
 
     @staticmethod
     def _to_entity(model: ProductModel) -> Product:

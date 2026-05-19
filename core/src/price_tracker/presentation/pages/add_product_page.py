@@ -53,11 +53,18 @@ def render_add_product_page(container: Container) -> None:
             **Instructions d'enregistrement**
 
             1. Cliquez sur le bouton ci-dessous.
-            2. Le navigateur Playwright va s'ouvrir.
-            3. Naviguez manuellement jusqu'au prix.
-            4. Placez la souris sur le prix puis utilisez `Alt` + `Shift` + `P`.
-            5. Fermez le navigateur pour sauvegarder la recette.
+            2. Le navigateur Playwright va s'ouvrir sur l'écran virtuel du serveur.
+            3. **Ouvrez le viewer VNC** dans un nouvel onglet pour voir et interagir avec le navigateur.
+            4. Naviguez manuellement jusqu'au prix.
+            5. Placez la souris sur le prix puis utilisez `Alt` + `Shift` + `P`.
+            6. Fermez le navigateur pour sauvegarder la recette.
             """
+        )
+        st.info(
+            "🖥️ **Viewer VNC (écran du serveur) :** "
+            "[Ouvrir dans un nouvel onglet](http://localhost:6080/vnc.html?autoconnect=true&resize=scale)"
+            "\n\nOuvrez ce lien **avant** de cliquer sur le bouton ci-dessous.",
+            icon="ℹ️",
         )
         if st.button("Open browser recorder", type="primary"):
             with st.spinner("Enregistrement du parcours en cours..."):

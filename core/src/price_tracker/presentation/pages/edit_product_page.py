@@ -46,6 +46,33 @@ def render_edit_product_page(container: Container) -> None:
         submitted = col1.form_submit_button("Save changes", type="primary")
         cancelled = col2.form_submit_button("Cancel")
 
+    st.markdown("### Danger zone")
+    confirm_delete = st.checkbox(
+        "Supprimer definitivement ce produit (recette + snapshots inclus)."
+    )
+    if st.button("Delete product", disabled=not confirm_delete):
+        delete_product = getattr(container.catalog_service, "delete_product", None)
+        if not callable(delete_product):
+            product_gateway = getattr(
+                container.catalog_service,
+                "_product_gateway",
+                None,
+            )
+            delete_product = getattr(product_gateway, "delete_product", None)
+        if not callable(delete_product):
+            st.error(
+                "Suppression indisponible. Redemarrez l'application puis reessayez."
+            )
+            return
+
+        was_deleted = delete_product(product.id)
+        if not was_deleted:
+            st.error("Le produit n'existe plus ou n'a pas pu etre supprime.")
+            return
+        st.session_state.pop(SELECTED_PRODUCT_KEY, None)
+        st.success("Produit supprime avec succes.")
+        st.rerun()
+
     if cancelled:
         st.info("Modification cancelled.")
         return

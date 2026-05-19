@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from urllib.parse import urlparse
+
 from price_tracker.application.contracts import (
     BrowserGateway,
     ProductGateway,
@@ -23,7 +25,8 @@ class TrackingService:
         product = self._product_gateway.get_product(product_id)
         if product is None:
             raise ValueError("Produit introuvable")
-        recorded = self._browser_gateway.record_recipe(product.url)
+        start_url = self._normalize_url(product.url)
+        recorded = self._browser_gateway.record_recipe(start_url)
         recipe = TrackingRecipe(
             product_id=product_id,
             start_url=recorded.start_url,
@@ -34,5 +37,19 @@ class TrackingService:
 
     def get_recipe(self, product_id: str) -> TrackingRecipe | None:
         return self._tracking_gateway.get_recipe(product_id)
+
+    @staticmethod
+    def _normalize_url(url: str) -> str:
+        candidate = url.strip()
+        if not candidate:
+            raise ValueError("URL du produit invalide: valeur vide.")
+        if "://" not in candidate:
+            candidate = f"https://{candidate}"
+        parsed = urlparse(candidate)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError(
+                "URL du produit invalide. Exemple attendu: https://www.tunisair.com"
+            )
+        return candidate
 
 
