@@ -59,6 +59,7 @@ def build_container() -> Container:
         snapshot_repository,
         browser_gateway,
         PriceParser(),
+        product_repository,
     )
     return Container(
         settings=settings,

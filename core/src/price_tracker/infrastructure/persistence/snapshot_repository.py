@@ -34,7 +34,11 @@ class SnapshotRepository:
         with self._session_factory() as session:
             session.add(snapshot)
             session.commit()
-        self._append_to_history(snapshot)
+        self._append_to_history(
+            snapshot,
+            product_title=draft.product_title,
+            product_url=draft.product_url,
+        )
         return self._to_entity(snapshot)
 
     def list_for_product(self, product_id: str) -> list[PriceSnapshot]:
@@ -57,7 +61,12 @@ class SnapshotRepository:
             recorded_at=model.recorded_at,
         )
 
-    def _append_to_history(self, snapshot: PriceSnapshotModel) -> None:
+    def _append_to_history(
+        self,
+        snapshot: PriceSnapshotModel,
+        product_title: str | None = None,
+        product_url: str | None = None,
+    ) -> None:
         csv_path = self._resolve_history_csv_path()
         csv_path.parent.mkdir(parents=True, exist_ok=True)
         write_header = not csv_path.exists()
@@ -68,6 +77,8 @@ class SnapshotRepository:
                     [
                         "snapshot_id",
                         "product_id",
+                        "product_title",
+                        "product_url",
                         "recorded_at",
                         "amount",
                         "currency",
@@ -78,6 +89,8 @@ class SnapshotRepository:
                 [
                     snapshot.id,
                     snapshot.product_id,
+                    product_title or "",
+                    product_url or "",
                     snapshot.recorded_at.isoformat(),
                     f"{snapshot.amount}",
                     snapshot.currency,

@@ -144,6 +144,7 @@ def test_monitoring_service_creates_snapshot() -> None:
         snapshot_gateway,
         browser,
         PriceParser(),
+        FakeProductGateway(product),
     )
 
     snapshot = service.collect_snapshot(product.id)

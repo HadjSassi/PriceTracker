@@ -21,6 +21,8 @@ class SnapshotDraft:
     amount: Decimal
     currency: str
     raw_value: str
+    product_title: str | None = None
+    product_url: str | None = None
 
 
 @dataclass(frozen=True)

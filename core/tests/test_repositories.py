@@ -107,6 +107,8 @@ def test_snapshots_are_appended_to_csv_history(tmp_path) -> None:
             amount=Decimal("10.50"),
             currency="EUR",
             raw_value="10,50 EUR",
+            product_title=product.title,
+            product_url=product.url,
         )
     )
     snapshots.create_snapshot(
@@ -115,6 +117,8 @@ def test_snapshots_are_appended_to_csv_history(tmp_path) -> None:
             amount=Decimal("9.99"),
             currency="EUR",
             raw_value="9,99 EUR",
+            product_title=product.title,
+            product_url=product.url,
         )
     )
 
@@ -124,9 +128,13 @@ def test_snapshots_are_appended_to_csv_history(tmp_path) -> None:
     assert rows[0]["amount"] == "10.50"
     assert rows[0]["currency"] == "EUR"
     assert rows[0]["raw_value"] == "10,50 EUR"
+    assert rows[0]["product_title"] == "CSV history"
+    assert rows[0]["product_url"] == "https://example.com/csv"
     assert rows[1]["amount"] == "9.99"
     assert rows[1]["currency"] == "EUR"
     assert rows[1]["raw_value"] == "9,99 EUR"
+    assert rows[1]["product_title"] == "CSV history"
+    assert rows[1]["product_url"] == "https://example.com/csv"
 
 
 def test_init_db_migrates_legacy_products_table(tmp_path) -> None:
